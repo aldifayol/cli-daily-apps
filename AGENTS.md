@@ -11,6 +11,7 @@
 | App | Path | Deskripsi | Status |
 | :--- | :--- | :--- | :--- |
 | `mendot-ringcutie` | `apps/mendot-ringcutie/` | CLI potong lagu/ringtone AI (Gemini Native Audio) + fallback `--offline` (`ffmpeg ebur128`), `loudnorm`, interactive player | MVP |
+| `mendot-ringcutie-rs` | `apps/mendot-ringcutie-rs/` | Edisi Rust (zero-dep `std`, release binary ~600 KB) — pipeline `--offline` (`ebur128` + `loudnorm` + `yt-dlp` fallback) | Scaffold |
 
 ## Keputusan Arsitektur Kunci
 1. **Multi-CLI Monorepo:** Setiap CLI berada di `apps/<nama-cli>/`. Folder `packages/` baru ditambahkan jika sudah ada CLI kedua yang membutuhkan shared helper.

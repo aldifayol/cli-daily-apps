@@ -1,0 +1,17 @@
+[package]
+name = "mendot-ringcutie-rs"
+version = "0.1.0"
+edition = "2024"
+description = "Rust edition of mendot-ringcutie — offline loudness-based song/ringtone cutter CLI"
+license = "MIT"
+
+# Zero external dependencies for instant compilation, minimal binary size, and
+# easy learning. When ready to expand:
+# - clap       (derived CLI flags)
+# - reqwest    (Gemini Native Audio HTTP call)
+# - serde_json (JSON schema parsing)
+# - crossterm  (raw-mode interactive keyboard player)
+
+[[bin]]
+name = "mendot-ringcutie-rs"
+path = "src/main.rs"
