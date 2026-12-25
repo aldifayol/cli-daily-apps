@@ -1,0 +1,92 @@
+name: Release mendot-ringcutie
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Run unit tests
+        run: bun test
+
+      - name: Build macOS binaries (arm64 & x64)
+        run: |
+          mkdir -p dist
+          bun build --compile --target=bun-darwin-arm64 apps/mendot-ringcutie/src/index.ts --outfile dist/mendot-ringcutie-darwin-arm64
+          bun build --compile --target=bun-darwin-x64 apps/mendot-ringcutie/src/index.ts --outfile dist/mendot-ringcutie-darwin-x64
+          cp dist/mendot-ringcutie-darwin-arm64 dist/mendot-ringcutie
+          tar -czf dist/mendot-ringcutie-darwin-arm64.tar.gz -C dist mendot-ringcutie
+          cp dist/mendot-ringcutie-darwin-x64 dist/mendot-ringcutie
+          tar -czf dist/mendot-ringcutie-darwin-x64.tar.gz -C dist mendot-ringcutie
+          rm -f dist/mendot-ringcutie dist/mendot-ringcutie-darwin-arm64 dist/mendot-ringcutie-darwin-x64
+          shasum -a 256 dist/*.tar.gz > dist/checksums.txt
+          cat dist/checksums.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/mendot-ringcutie-darwin-arm64.tar.gz
+            dist/mendot-ringcutie-darwin-x64.tar.gz
+            dist/checksums.txt
+          generate_release_notes: true
+
+      - name: Update Homebrew Tap formula
+        if: env.HOMEBREW_TAP_TOKEN != ''
+        env:
+          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          ARM64_SHA="$(grep 'darwin-arm64.tar.gz' dist/checksums.txt | awk '{print $1}')"
+          X64_SHA="$(grep 'darwin-x64.tar.gz' dist/checksums.txt | awk '{print $1}')"
+
+          git clone "https://x-access-token:${HOMEBREW_TAP_TOKEN}@github.com/aldifayol/homebrew-tap.git" tap
+          cat > tap/Formula/mendot-ringcutie.rb <<EOF
+          class MendotRingcutie < Formula
+            desc "AI & offline loudness-based song/ringtone cutter CLI with interactive player"
+            homepage "https://github.com/aldifayol/cli-daily-apps"
+            version "${VERSION}"
+            license "MIT"
+
+            depends_on "ffmpeg"
+            depends_on "node"
+            depends_on "yt-dlp"
+
+            on_macos do
+              if Hardware::CPU.arm?
+                url "https://github.com/aldifayol/cli-daily-apps/releases/download/v#{version}/mendot-ringcutie-darwin-arm64.tar.gz"
+                sha256 "${ARM64_SHA}"
+              else
+                url "https://github.com/aldifayol/cli-daily-apps/releases/download/v#{version}/mendot-ringcutie-darwin-x64.tar.gz"
+                sha256 "${X64_SHA}"
+              end
+            end
+
+            def install
+              bin.install "mendot-ringcutie"
+            end
+
+            test do
+              assert_match "mendot-ringcutie", shell_output("#{bin}/mendot-ringcutie --help")
+            end
+          end
+          EOF
+
+          cd tap
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/mendot-ringcutie.rb
+          git commit -m "chore(mendot-ringcutie): bump to v${VERSION}" || true
+          git push origin main
