@@ -1,4 +1,10 @@
 node_modules/
+dist/
 .DS_Store
 .env
 .env*.local
+*.m4a
+*.m4r
+*.mp3
+*.opus
+*.wav
