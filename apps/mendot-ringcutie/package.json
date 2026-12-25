@@ -1,0 +1,14 @@
+{
+  "name": "mendot-ringcutie",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "mendot-ringcutie": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "test": "bun test",
+    "build": "bun build --compile src/index.ts --outfile ../../dist/mendot-ringcutie"
+  }
+}

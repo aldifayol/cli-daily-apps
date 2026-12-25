@@ -1,0 +1,12 @@
+{
+  "name": "cli-daily-apps",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "ringcutie": "bun run apps/mendot-ringcutie/src/index.ts",
+    "test": "bun test",
+    "build:ringcutie": "bun build --compile apps/mendot-ringcutie/src/index.ts --outfile dist/mendot-ringcutie"
+  }
+}
