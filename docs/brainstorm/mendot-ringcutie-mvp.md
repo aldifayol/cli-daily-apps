@@ -24,4 +24,4 @@
 
 ## Rencana Homebrew Tap (Post-MVP)
 - Repo terpisah `aldifayol/homebrew-tap` (konvensi wajib Homebrew untuk `brew tap aldifayol/tap`).
-- User install dengan `brew install aldifayol/tap/mendot-ringcutie` (otomatis menarik `ffmpeg` & `yt-dlp`).
+- User install dengan `brew install aldifayol/tap/ringcutie` (otomatis menarik `ffmpeg`, `node`, & `yt-dlp`).
