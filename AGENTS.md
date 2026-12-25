@@ -21,7 +21,7 @@
    - Default max duration: `29.8` detik (aman untuk batas ≤30s ringtone iOS).
    - Mode `--offline`: analisis `ffmpeg` filter `ebur128=framelog=info` → sliding window + onset bonus + non-maximum suppression.
 3. **Interactive Player:** Subprocess non-blocking (`afplay` di macOS / `ffplay` cross-platform) + raw mode keyboard (`Space`/`s`/`Esc` stop, `1-4` pindah klip, `[`/`]` nudge ±0.5s, `r` reveal Finder, `q` keluar) dengan cleanup handler `exit`/`SIGINT`/`SIGTERM`.
-4. **Distribusi macOS:** Repo publik terpisah `aldifayol/homebrew-tap` berisi `Formula/mendot-ringcutie.rb` (`depends_on "ffmpeg"`, `"node"`, `"yt-dlp"`), disiapkan auto-update via `.github/workflows/release-ringcutie.yml` saat push tag `v*` (memerlukan secret `HOMEBREW_TAP_TOKEN`).
+4. **Distribusi macOS:** Repo publik terpisah `aldifayol/homebrew-tap` berisi `Formula/ringcutie.rb` (`brew install aldifayol/tap/ringcutie`, `depends_on "ffmpeg"`, `"node"`, `"yt-dlp"`), auto-update via `.github/workflows/release-ringcutie.yml` saat push tag `v*` menggunakan secret `HOMEBREW_TAP_TOKEN`.
 
 ## Dokumentasi Hidup
 - Indeks pusat: [`docs/INDEX.md`](./docs/INDEX.md)
